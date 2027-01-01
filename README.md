@@ -1,6 +1,7 @@
 # JobScope
 
 A local-first co-op application analyzer and tracker designed to help students spend less time interpreting job postings and more time applying.
+
 ![JobScope dashboard](jobscope-dashboard.png)
 *Demo workspace with fictional applications.*
 ## Why I built it
