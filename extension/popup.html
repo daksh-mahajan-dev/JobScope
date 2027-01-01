@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JobScope quick import</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div class="brand"><img src="icons/icon48.png" alt="" width="25" height="25"><span>JobScope</span></div><button id="dashboard" class="link" type="button">Dashboard ↗</button></header>
+<main>
+  <div id="message" class="message" role="status" aria-live="polite">Reading posting…</div>
+  <button id="retry" class="secondary" type="button" hidden>Try again</button>
+  <form id="import-form" novalidate hidden>
+    <label>Company<input id="company" maxlength="180" required placeholder="Company name"></label>
+    <label>Role<input id="title" maxlength="180" required placeholder="Position title"></label>
+    <label>Status<select id="status"><option>Saved</option><option>Applied</option><option>Received</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select></label>
+    <label>Notes <span class="muted">optional</span><textarea id="notes" rows="2" maxlength="5000" placeholder="Anything to remember?"></textarea></label>
+    <details id="details"><summary>Job details <span id="source"></span></summary><div class="details-content">
+      <label>Location<input id="location" maxlength="180" placeholder="Location"></label>
+      <div class="row"><label>Deadline<input id="deadline" type="date"></label><label>Work term<input id="work_term" maxlength="100" value="4 months" placeholder="4 months"></label></div>
+    </div></details>
+    <button id="import" class="primary" type="submit">Add to tracker</button>
+    <button id="full" class="link full" type="button">Full analysis ↗</button>
+  </form>
+</main>
+<script src="capture.js"></script><script src="popup.js"></script>
+</body></html>

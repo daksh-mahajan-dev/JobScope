@@ -1,0 +1,145 @@
+[
+  {
+    "id": "01-combined",
+    "posting": "Company: Northstar Analytics\nJob Title: Software Intern\nDuration: 4–8 months\nApplication Deadline: January 18, 2027\nApplications close on the day prior to the deadline.\nRequired Documents:\nSubmit your resume and academic transcript in one PDF document.",
+    "deadline": "2027-01-17",
+    "term": {
+      "min": 4,
+      "max": 8
+    },
+    "required_docs": [
+      "Résumé / CV",
+      "Academic transcript",
+      "Combined PDF"
+    ]
+  },
+  {
+    "id": "02-standard",
+    "posting": "Role: Software intern\nInternship duration: 4 months\nApply by February 1, 2027.\nRequired: resume.\nCover letter is optional.",
+    "deadline": "2027-02-01",
+    "term": {
+      "min": 4,
+      "max": 4
+    },
+    "required_docs": [
+      "Résumé / CV"
+    ]
+  },
+  {
+    "id": "03-rolling",
+    "posting": "Internship duration: 4 months\nApplications accepted on a rolling basis.\nYou must upload your CV.",
+    "deadline": null,
+    "term": {
+      "min": 4,
+      "max": 4
+    },
+    "required_docs": [
+      "Résumé / CV"
+    ]
+  },
+  {
+    "id": "04-long-term",
+    "posting": "Duration: 12-16 months\nApplication Deadline: 2027-04-15\nRequired documents: resume and cover letter.",
+    "deadline": "2027-04-15",
+    "term": {
+      "min": 12,
+      "max": 16
+    },
+    "required_docs": [
+      "Résumé / CV",
+      "Cover letter"
+    ]
+  },
+  {
+    "id": "05-metadata",
+    "posting": "Location:\nWaterloo\nApplication Deadline:\n2027-01-30\nWork term: 4 months\nNo documents are specified here.",
+    "deadline": "2027-01-30",
+    "term": {
+      "min": 4,
+      "max": 4
+    },
+    "required_docs": []
+  },
+  {
+    "id": "06-unrelated-duration",
+    "posting": "Role: Developer\nExperience with Python for 6 months is an asset.\nApply by Jan 20, 2027.\nApplicants must provide an academic transcript.",
+    "deadline": "2027-01-20",
+    "term": null,
+    "required_docs": [
+      "Academic transcript"
+    ]
+  },
+  {
+    "id": "07-conflict",
+    "posting": "Work term: 8 months\nApplication Deadline: 2027-02-02\nApply by January 31, 2027.\nRequired documents: CV.",
+    "deadline": "2027-01-31",
+    "term": {
+      "min": 8,
+      "max": 8
+    },
+    "required_docs": [
+      "Résumé / CV"
+    ]
+  },
+  {
+    "id": "08-unknown-year",
+    "posting": "Apply by February 9.\nWork term: 4 months\nA portfolio is optional.",
+    "deadline": null,
+    "term": {
+      "min": 4,
+      "max": 4
+    },
+    "required_docs": []
+  },
+  {
+    "id": "09-variable-term",
+    "posting": "Duration: 4 or 8 months\nClosing date: March 3, 2027\nRequired Documents:\nResume\nTranscript",
+    "deadline": "2027-03-03",
+    "term": {
+      "min": 4,
+      "max": 8,
+      "options": [
+        4,
+        8
+      ]
+    },
+    "required_docs": [
+      "Résumé / CV",
+      "Academic transcript"
+    ]
+  },
+  {
+    "id": "10-explicit-upload",
+    "posting": "Please apply by 2027-02-09.\nInternship: 4-month summer placement.\nYou must submit a resume and a cover letter.",
+    "deadline": "2027-02-09",
+    "term": {
+      "min": 4,
+      "max": 4
+    },
+    "required_docs": [
+      "Résumé / CV",
+      "Cover letter"
+    ]
+  },
+  {
+    "id": "11-no-deadline",
+    "posting": "This co-op role is open until filled.\nApplicants must be full-time students.\nPortfolio review may follow interview.",
+    "deadline": null,
+    "term": null,
+    "required_docs": []
+  },
+  {
+    "id": "12-combined-optional",
+    "posting": "Application deadline: Apr 2 2027\nContract duration: 4–6 months\nRequired Documents: resume and transcript in a single PDF.\nCover letter is not required.",
+    "deadline": "2027-04-02",
+    "term": {
+      "min": 4,
+      "max": 6
+    },
+    "required_docs": [
+      "Résumé / CV",
+      "Academic transcript",
+      "Combined PDF"
+    ]
+  }
+]

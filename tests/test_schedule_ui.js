@@ -1,0 +1,28 @@
+const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),assert=require("node:assert/strict");
+const app=fs.readFileSync(path.join(__dirname,"../static/app.js"),"utf8");
+const html=fs.readFileSync(path.join(__dirname,"../static/index.html"),"utf8");
+const code=app.slice(app.indexOf("// One scheduling entry point"),app.indexOf("// Gmail consent"));
+const jobs=[{id:1,company:"BMO",title:"Developer",deadline:"2027-01-02",follow_up_date:null,interview_at:null,next_action:""},{id:2,company:"RBC",title:"Analyst",deadline:null,follow_up_date:null,interview_at:"2027-01-03T10:00",next_action:""}];
+const select={value:"",children:[],replaceChildren(){this.children=[];this.value="";},append(el){this.children.push(el);if(!this.value)this.value=el.value}};
+const form={values:{}},dialog={open:false,showModal(){this.open=true},close(){this.open=false}};
+const elements={"schedule-select":select,"schedule-form":form,"schedule-dialog":dialog};
+let requests=[],refreshes=0;
+const sandbox={jobs,$:id=>elements[id],node:(tag,text)=>({tag,textContent:text}),fillForm:(f,v)=>Object.assign(f.values,v),formJob:f=>f.values,request:async(url,opts)=>requests.push({url,body:JSON.parse(opts.body)}),refresh:async()=>{refreshes++},showToast(){}};
+vm.createContext(sandbox);vm.runInContext(code,sandbox);
+(async()=>{
+ assert.equal((html.match(/\+ Schedule/g)||[]).length,1);
+ vm.runInContext("openSchedule()",sandbox);
+ assert.equal(select.children.length,2);
+ assert.equal(dialog.open,true);
+ assert.equal(form.values.deadline,"2027-01-02");
+ vm.runInContext('openSchedule(2,{interview_at:"2027-01-07T14:00"})',sandbox);
+ assert.equal(select.value,"2");
+ assert.equal(form.values.interview_at,"2027-01-03T10:00","Never overwrite a scheduled date merely by previewing an email");
+ form.values={deadline:null,interview_at:"2027-01-03T10:00",follow_up_date:"2027-01-04",next_action:"Send thank-you"};
+ sandbox.form=form;
+ await vm.runInContext("saveSchedule({preventDefault(){},currentTarget:form})",sandbox);
+ assert.equal(dialog.open,false);
+ assert.equal(refreshes,1);
+ assert.deepEqual(requests[0],{url:"/api/jobs/2",body:{follow_up_date:"2027-01-04",next_action:"Send thank-you"}});
+ console.log("PASS: one Schedule button, any job selectable, email preview preserves existing dates, patch only changes.");
+})().catch(err=>{console.error(err);process.exitCode=1});

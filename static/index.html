@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JobScope — a local job search workspace.">
+  <title>JobScope</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/calendar.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><circle cx="12.5" cy="12.5" r="7.5" stroke="currentColor" stroke-width="2.3"/><path d="m18 18 6 6M12.5 9.1v6.8M9.1 12.5h6.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></div><div><strong>JobScope<span>.</span></strong><small>Personal workspace</small></div></div>
+    <nav aria-label="Workspace">
+      <button class="nav-item active" data-view="tracker"><svg viewBox="0 0 24 24" fill="none" class="nav-icon"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg> Applications <span id="nav-count" class="nav-count">0</span></button>
+      <button class="nav-item" data-view="analyzer"><svg viewBox="0 0 24 24" fill="none" class="nav-icon"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.5 7.5v6M7.5 10.5h6"/></svg> Preflight</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="privacy"><span class="privacy-dot"></span><div><strong>Local workspace</strong><br><small>Database on this device</small></div></div><a href="/docs" target="_blank" rel="noopener">API documentation <span>↗</span></a></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span class="slash">/</span><strong id="view-title">Applications</strong></div><button id="quick-analyze" class="primary"><span class="plus">+</span> New posting</button></header>
+    <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+    <section id="tracker" class="view">
+      <div class="page-heading"><div><h1>Applications</h1><p>Your co-op search, in one place.</p></div><span id="today-label" class="date-label"></span></div>
+      <div class="quick-add"><div><h2>Add an opportunity</h2><p>Import a public job link, or click JobScope’s Chrome extension from a posting.</p></div><form id="quick-import-form"><div class="quick-url-row"><input type="url" required id="quick-url" aria-label="Public posting URL" placeholder="https://careers.company.com/job/…" maxlength="2000"><button type="submit" class="primary">Import posting <span>→</span></button></div><button type="button" class="text-btn" data-go="analyzer">Paste the job description instead</button></form></div>
+      <div class="stats" aria-label="Application statistics">
+        <article class="metric metric-total"><div class="metric-label"><p>Tracked</p><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span></div><strong id="total">0</strong><small>All opportunities</small></article>
+        <article class="metric metric-progress"><div class="metric-label"><p>In progress</p><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17l6-6 4 4 6-8M14 7h6v6"/></svg></span></div><strong id="applied">0</strong><small>Applied or received</small></article>
+        <article class="metric metric-interview"><div class="metric-label"><p>Interviews &amp; offers</p><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7 7 0 0 1-7 7H8l-4 2v-6a7.5 7.5 0 0 1 8-9.5 8 8 0 0 1 8 6.5Z"/><path d="M8 12h8"/></svg></span></div><strong id="interviews">0</strong><small>Active progress</small></article>
+        <article class="metric metric-due"><div class="metric-label"><p>Due in 7 days</p><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span></div><strong id="due">0</strong><small>Saved, not applied</small></article>
+      </div>
+      <article class="panel tracker-panel">
+        <div class="panel-heading tracker-heading"><div><h3>Application tracker</h3><p>Manage your opportunities and their next steps.</p></div></div>
+        <div class="table-toolbar"><div class="filters"><div class="search-wrapper"><svg viewBox="0 0 24 24" class="search-icon" fill="none"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="job-search" aria-label="Search applications" placeholder="Search company, role or location"></div><select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option>Saved</option><option>Applied</option><option>Received</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select></div><button id="manual-add" class="secondary">+ Add manually</button><a class="text-btn" href="/api/export" download>Export CSV ↗</a></div>
+        <div id="job-table"></div><p class="table-caption" id="tracker-caption">0 opportunities</p>
+      </article>
+      <article class="panel sync-panel">
+        <div class="sync-row">
+          <div class="sync-state"><span id="gmail-mode" class="sync-dot"></span><div><strong>Gmail updates</strong><p id="gmail-status">Checking connection…</p></div></div>
+          <div class="sync-actions"><label class="switch-label"><input type="checkbox" id="gmail-auto" disabled><span>Auto-sync</span></label><button id="gmail-scan" class="secondary" disabled>Sync now</button><button id="gmail-discover" class="secondary" disabled>Find past applications</button></div>
+        </div>
+        <div id="gmail-discovery-panel" class="discovery-panel" hidden>
+          <div class="calendar-top"><h3>Import past applications</h3><button type="button" id="gmail-discover-close" class="text-btn">Close</button></div>
+          <p id="gmail-discover-summary" class="sync-summary" role="status"></p>
+          <div id="gmail-discovery-list"></div>
+          <button type="button" id="gmail-import" class="primary" hidden disabled>Import selected</button>
+        </div>
+        <p id="gmail-scan-summary" class="sync-summary" aria-live="polite"></p>
+        <details id="gmail-updates-details" hidden><summary id="gmail-updates-label">Recent updates</summary><div id="gmail-updates"></div></details>
+        <details id="gmail-review-details" hidden><summary id="gmail-review-label">Review email matches</summary><div id="gmail-suggestions"></div><div id="gmail-review"></div></details>
+        <details id="gmail-setup-details"><summary>Gmail settings &amp; privacy</summary><p>Read-only authorization permits mailbox-wide read access. JobScope limits its search to recent recruiting emails related to your tracked jobs. Auto-sync checks every five minutes while the local server is running; only clear matched receipts and progress updates change statuses automatically. Confirmed interview times and explicit assessment due dates can be added to your local calendar. Uncertain messages require review; dismissed messages stay dismissed. No sending, editing or deleting emails.</p><p>If disconnected, follow <a href="https://developers.google.com/workspace/gmail/api/quickstart/python" target="_blank" rel="noopener">Google's quickstart</a> and <strong>docs/gmail-setup.md</strong>. Test authorization may expire after seven days.</p><button id="gmail-disconnect" class="secondary" hidden>Disconnect Gmail</button></details>
+      </article>
+      <article class="panel calendar-panel" id="calendar-panel">
+        <div class="calendar-side">
+          <div class="calendar-top"><h3 id="calendar-month">Calendar</h3><div class="calendar-nav"><button type="button" class="text-btn" id="calendar-prev" aria-label="Previous month">‹</button><button type="button" class="text-btn" id="calendar-today">Today</button><button type="button" class="text-btn" id="calendar-next" aria-label="Next month">›</button></div></div>
+          <div id="calendar-grid" class="calendar-grid" aria-label="Application calendar"></div>
+          <div class="calendar-legend"><span><i class="event-dot deadline"></i> Deadline</span><span><i class="event-dot interview"></i> Interview</span><span><i class="event-dot followup"></i> Follow-up</span></div>
+        </div>
+        <div class="action-side"><div class="calendar-top"><h3 id="action-label">Next actions</h3><div class="calendar-nav"><button type="button" id="calendar-reset" class="text-btn" hidden>All actions</button><button type="button" id="schedule-job" class="secondary">+ Schedule</button></div></div><div id="next-actions"></div></div>
+      </article>
+      <details class="overview-details"><summary>Pipeline breakdown</summary><article class="panel"><div id="pipeline" class="pipeline"></div></article></details>
+    </section>
+    <section class="view" id="analyzer" hidden>
+      <div class="page-heading"><div><h1>Preflight</h1><p>Check the requirements before you apply.</p></div><button id="sample" class="secondary">Try an example</button></div>
+      <div class="analyzer-grid">
+        <div class="input-column">
+          <article class="panel input-panel">
+            <div class="panel-heading"><div><h3>1. Add a posting</h3><p>Public URL or copied description.</p></div></div>
+            <label for="posting-url">Public job URL</label>
+            <div class="url-row"><input id="posting-url" type="url" maxlength="2000" placeholder="https://…"><button id="import-btn" class="primary" type="button">Import &amp; analyze</button></div>
+            <p id="import-info" class="import-info" aria-live="polite">If the site doesn't support import, paste its description instead.</p>
+            <details id="posting-details" class="input-details" open><summary>Posting text <span>Manual alternative</span></summary><label for="posting" class="sr-only">Posting text</label><textarea id="posting" rows="9" placeholder="Paste the public job description…" maxlength="30000"></textarea><div class="field-meta"><span>Do not paste private information or credentials.</span><span id="char-count">0 / 30,000</span></div></details>
+            <details class="profile-box" id="profile-details"><summary>Eligibility preferences <span>Year, graduation, availability</span></summary>
+              <div class="profile-fields"><label>Year of study<input id="year" type="number" min="1" max="6" value="1"></label><label>Graduation year<input id="grad" type="number" min="2020" max="2100" value="2031"></label><label>Months available<input id="months" type="number" min="1" max="24" value="4"></label></div>
+              <label class="skills-input">Skills you know (optional, comma-separated)<input id="known-skills" placeholder="e.g. C++, JavaScript, Testing"></label>
+            </details>
+            <label class="toggle-row"><input type="checkbox" id="use-ai" disabled><span><strong>AI-assisted extraction</strong><small id="ai-note">Local rules mode is available without an API key.</small></span></label>
+            <button id="analyze-btn" class="secondary full">Analyze pasted text</button>
+          </article>
+          <article id="save-panel" class="panel save-panel" hidden>
+            <div class="panel-heading"><div><h3>2. Review &amp; save</h3><p>Confirm the details before tracking this job.</p></div></div>
+            <form id="save-form" class="job-form"><label>Company<input name="company" required maxlength="180" placeholder="Company"></label><label>Role / title<input name="title" required maxlength="180" placeholder="Job title"></label><label>Location<input name="location" maxlength="180" placeholder="Location"></label><label>Deadline<input name="deadline" type="date"></label><label>Work term<input name="work_term" maxlength="100" value="4 months" placeholder="4 months"></label><label>Status<select name="status"><option>Saved</option><option>Applied</option><option>Received</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select></label><label class="wide">Posting URL<input name="url" type="url" maxlength="2000" placeholder="https://…"></label><label class="wide">Notes <span class="optional">Optional</span><textarea name="notes" rows="2" maxlength="5000" placeholder="Next steps, missing requirements or questions"></textarea></label><button class="primary full wide" type="submit">Save opportunity <span>→</span></button></form>
+          </article>
+        </div>
+        <article class="panel results-panel"><div class="panel-heading"><div><h3>Preflight report</h3><p>Review source evidence before relying on a finding.</p></div><span id="mode" class="pill neutral">Ready</span></div><div id="results" class="empty"><div class="empty-icon" aria-hidden="true">⌕</div><h4>No posting analyzed yet</h4><p>Import a link or paste a job description to get started.</p></div></article>
+      </div>
+      <p class="fine-print analyzer-note">JobScope assists with planning. It cannot guarantee eligibility or submit applications for you.</p>
+    </section>
+    <footer><span>JobScope <span class="footer-dot">·</span> Local workspace</span><span>v1.13</span></footer>
+  </main>
+</div>
+<dialog id="edit-dialog"><form id="edit-form"><div class="panel-heading"><div><h3>Edit opportunity</h3><p>Update your application details.</p></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button></div><div class="job-form"><label>Company<input name="company" required maxlength="180"></label><label>Role<input name="title" required maxlength="180"></label><label>Location<input name="location" maxlength="180"></label><label>Deadline<input name="deadline" type="date"></label><label>Work term<input name="work_term" maxlength="100" value="4 months"></label><label>Status<select name="status"><option>Saved</option><option>Applied</option><option>Received</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option></select></label><label class="wide">Posting URL<input name="url" type="url" maxlength="2000"></label><label>Requisition ID<input name="requisition_id" maxlength="80" placeholder="e.g. R-0001234567"></label><label class="wide">Notes<textarea name="notes" maxlength="5000" rows="3"></textarea></label></div><div id="saved-evidence"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel-dialog">Cancel</button><button class="primary" type="submit">Save changes</button></div></form></dialog>
+<dialog id="schedule-dialog">
+  <form id="schedule-form">
+    <div class="panel-heading"><div><h3>Schedule</h3><p>Add or edit dates for any tracked application.</p></div><button type="button" class="icon-button" id="schedule-close" aria-label="Close schedule">×</button></div>
+    <div class="job-form">
+      <label class="wide">Application<select id="schedule-select" required></select></label>
+      <label>Application deadline<input name="deadline" type="date"></label>
+      <label>Follow-up date<input name="follow_up_date" type="date"></label>
+      <label class="wide">Interview date &amp; time (local)<input name="interview_at" type="datetime-local"></label>
+      <label class="wide">Next action<input name="next_action" maxlength="500" placeholder="e.g. Prepare for interview"></label>
+    </div>
+    <p class="fine-print">Clear any date to remove it. Interview times use your computer's local time.</p>
+    <div class="dialog-actions"><button type="button" id="schedule-cancel" class="secondary">Cancel</button><button type="submit" class="primary">Save dates</button></div>
+  </form>
+</dialog>
+</body>
+</html>
